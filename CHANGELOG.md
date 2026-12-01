@@ -7,6 +7,14 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+
+- **Electron 43.8.13.** Brings in the Chromium, V8, Skia, ANGLE, PDFium, FFmpeg and WebRTC security
+  fixes Electron shipped since 43.8.7.
+- **The Engram window can't be sent anywhere else.** It only ever shows Engram's own screens: any
+  attempt to navigate it to another page, open a popup, or embed a web view is now blocked. Links
+  to the releases page still open in your browser as before.
+
 ## [0.15.2] - 2026-11-07
 
 ### Fixed

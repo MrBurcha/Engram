@@ -56,7 +56,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
     "@vitest/coverage-v8": "^4.1.12",
-    "electron": "^43.8.7",
+    "electron": "^43.8.13",
     "electron-builder": "^26",
     "electron-vite": "^5.0.0",
     "eslint": "^10.14.0",
@@ -75,7 +75,7 @@
     "vitest": "^4.1.12"
   },
   "allowScripts": {
-    "electron@43.8.7": true,
+    "electron@43.8.13": true,
     "esbuild@0.28.1": true
   },
   "overrides": {
