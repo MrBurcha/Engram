@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { app, BrowserWindow, dialog, Menu, powerMonitor } from 'electron'
 import { createPlatformAdapter } from '../platform'
 import { migrateConfigHome } from '../core/configHomeMigration'
@@ -9,6 +10,7 @@ import { registerIpc } from './ipc'
 import { SyncScheduler } from './syncScheduler'
 import { UpdateScheduler } from './updateScheduler'
 import { migrateLocalStorage } from './userDataMigration'
+import { guardNavigation } from './navigationGuard'
 
 let scheduler: SyncScheduler | null = null
 let updateScheduler: UpdateScheduler | null = null
@@ -78,11 +80,15 @@ function createWindow(): BrowserWindow {
   }
 
   // In dev, electron-vite serves the renderer over HTTP; in prod we load the file.
+  // The navigation guard pins the window to that page (no external navigation,
+  // popups or <webview>) before anything loads.
   const devUrl = process.env.ELECTRON_RENDERER_URL
+  const indexHtml = join(__dirname, '../renderer/index.html')
+  guardNavigation(win.webContents, devUrl ?? pathToFileURL(indexHtml).href)
   if (devUrl) {
     void win.loadURL(devUrl)
   } else {
-    void win.loadFile(join(__dirname, '../renderer/index.html'))
+    void win.loadFile(indexHtml)
   }
   mainWindow = win
   return win
